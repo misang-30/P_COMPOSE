@@ -1,0 +1,10 @@
+# Bootstrap environment only. Follow docs/INSTALLATION.md for remaining steps.
+name: compose
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - setuptools<81
+  - wheel
+  - ninja

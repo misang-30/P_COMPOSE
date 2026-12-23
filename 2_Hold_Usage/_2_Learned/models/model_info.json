@@ -1,0 +1,13 @@
+{
+ "made": "11/18",
+ "model": "gbdt (scikit-learn HistGradientBoostingClassifier), seed 0",
+ "source": "Claude_Cowork/results/final_1117/deploy/gbdt_seed0_all.pkl",
+ "md5": "43250fee3a5577007a53a3f89710bfdf",
+ "sklearn_version": "1.9.1",
+ "trained_on": "TWU 22영상 + AscendMotion 25구간 (학습 37 + 검증 5 + 시험 5, 시험 평가가 끝난 뒤 전체로 다시 학습)",
+ "cond": {"R": 0.5, "K": 2, "win": 1.0, "dt": 0.08, "tau_torso": 0.31, "max_d_torso": 2.0},
+ "pp": {"smooth": 0.2, "enter": 0.4, "exit": 0.15, "gap": 1.0, "dwell": 0.8},
+ "features": ["d", "d_box", "d_2nd", "rule_s", "rel_x", "rel_y", "log_area", "speed", "vx", "vy", "approach", "is_hand", "n_near", "rank", "valid"],
+ "evidence": "같은 방식으로 시험 데이터를 빼고 학습한 모델: 시험 5구간 이벤트 F1 93.5 (tIoU>=0.5, rule_tips 89.5). 처음 보는 벽·사람 E5: 90.6",
+ "note": "배포 모델 자체의 성능은 측정하지 않았다. 평가는 정답 홀드 SAM2 마스크 + 매 프레임 자세 조건이다"
+}

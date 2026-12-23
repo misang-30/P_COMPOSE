@@ -1,0 +1,7 @@
+# Prevent later pip installs from silently replacing the recorded CUDA wheels.
+torch==2.3.1+cu121
+torchvision==0.18.1+cu121
+torchaudio==2.3.1+cu121
+setuptools<81
+scikit-learn==1.9.1
+networkx==3.2.1

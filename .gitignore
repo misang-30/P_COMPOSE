@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+/input/
+/output/
+/devEnv/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.mp4
+*.mov
+*.avi
+*.log
+.DS_Store
+# Keep model_config.yaml, upstream licenses, and approved contact model (.pkl).
