@@ -223,7 +223,34 @@ intrinsics_from_focal_center: True
 12.1
 ```
 
-현재 앱의 기본 MoGe2 모델은 `Ruicheng/moge-2-vitl-normal`이며 첫 추론 시 다운로드될 수 있습니다. 이미 받은 로컬 모델 경로는 `SAM3D_FOV_PATH`로 지정할 수 있습니다. 추론 중 CPU/GPU device mismatch 오류가 발생하면 [MoGe2 패치](TROUBLESHOOTING.md#2-moge2-cpu--gpu-device-mismatch)를 적용합니다.
+### 7.1 MoGe2 모델 가중치 다운로드
+
+기존 `Ruicheng/moge-2-vitl-normal` 저장소의 가중치가 제거되어 다운로드 시 HTTP 404 오류가 발생합니다. 이전된 [Microsoft 공식 모델 저장소](https://huggingface.co/microsoft/moge-2-vitl-normal)를 사용합니다. 모델 가중치의 라이선스는 공식 모델 페이지에서 확인하십시오.
+
+저장소 최상위 디렉터리에서 모델 가중치를 다운로드합니다.
+
+```bash
+hf download microsoft/moge-2-vitl-normal model.pt \
+  --local-dir sam-3d-body-main/checkpoints/moge-2-vitl-normal
+```
+
+```bash
+ls -lh sam-3d-body-main/checkpoints/moge-2-vitl-normal/model.pt
+export SAM3D_FOV_PATH="$PWD/sam-3d-body-main/checkpoints/moge-2-vitl-normal/model.pt"
+```
+
+모델 로딩 확인:
+
+```bash
+python - <<'PYCODE'
+import os
+from moge.model.v2 import MoGeModel
+model = MoGeModel.from_pretrained(os.environ["SAM3D_FOV_PATH"]).to("cuda").eval()
+print("MoGe2 model loading: OK")
+PYCODE
+```
+
+추론 중 CPU/GPU device mismatch 오류가 발생하면 [MoGe2 패치](TROUBLESHOOTING.md#2-moge2-cpu--gpu-device-mismatch)를 적용합니다.
 
 > COMPOSE는 SAM 2와 SAM 3D Body를 사용합니다. SAM 3는 설치할 필요가 없습니다.
 
@@ -367,18 +394,53 @@ scikit-learn 버전이 `1.9.1`이고 두 모델 파일이 존재하는지 확인
 python -m pip check
 which nvcc
 nvcc --version
+ls -lh sam-3d-body-main/checkpoints/moge-2-vitl-normal/model.pt
 python scripts/check_environment.py
 ```
 
 검사 스크립트는 패키지 import, CUDA, 버전 및 모델 파일을 확인합니다. `[FAIL]` 항목이 있다면 해당 설치 단계를 확인합니다.
 
+### 12.1 환경 검증 시 알려진 경고 및 예외 사항
+
+#### Detectron2 / iopath 버전 불일치
+
+```text
+detectron2 0.6 has requirement iopath<0.1.10,>=0.1.7, but you have iopath 0.1.10.
+```
+
+`python -m pip check`에서 위 의존성 불일치가 보고될 수 있습니다. 검증 환경에서 Detectron2 import는 정상적으로 확인되었습니다. 실제 실행에 문제가 없다면 기존 패키지 버전을 유지합니다. 이 메시지는 의존성 요구 조건이 충족되었다는 의미는 아닙니다.
+
+#### utils3d 환경 검사 실패
+
+```text
+[FAIL] utils3d No module named 'utils3d.__version__'
+```
+
+버전 정보 확인 과정에서 발생하는 오류입니다. 다음 명령으로 COMPOSE에서 사용하는 주요 함수의 import 여부를 별도로 확인합니다.
+
+```bash
+python - <<'PYCODE'
+import utils3d
+from utils3d.torch import depth_to_points
+from utils3d.torch import intrinsics_from_focal_center
+print("utils3d functional test: OK")
+PYCODE
+```
+
+정상 출력: `utils3d functional test: OK`.
+
+검증 환경에서는 위 함수의 import가 정상적으로 확인되었습니다. 이 결과는 실제 추론 성공을 보장하지는 않으므로 다른 `[FAIL]` 항목이 없고 실제 추론에도 문제가 없는 경우에만 해당 버전 확인 오류를 예외로 처리합니다. 이외의 `[FAIL]` 항목은 해당 설치 단계 및 의존성을 확인합니다.
+
 ## 13. COMPOSE 실행
 
 ```bash
+export SAM3D_FOV_PATH="$PWD/sam-3d-body-main/checkpoints/moge-2-vitl-normal/model.pt"
 python 4_Dashboard_PyQt/dashboard_v1_5.py
 ```
 
-처음에는 짧은 클라이밍 영상으로 홀드 맵 프레임 선택 → 홀드 지정 → 클라이머 추적 → 자세/메시 추정 → 접촉 추정까지 실행합니다. DINOv3와 MoGe2의 첫 다운로드가 발생할 수 있습니다. 문제가 발생하면 [TROUBLESHOOTING.md](TROUBLESHOOTING.md)를 확인하십시오.
+새 터미널에서 실행할 때도 Conda 환경을 활성화한 후 저장소 최상위 디렉터리에서 `SAM3D_FOV_PATH`를 다시 설정합니다.
+
+처음에는 짧은 클라이밍 영상으로 홀드 맵 프레임 선택 → 홀드 지정 → 클라이머 추적 → 자세/메시 추정 → 접촉 추정까지 실행합니다. DINOv3의 첫 다운로드가 발생할 수 있습니다. 문제가 발생하면 [TROUBLESHOOTING.md](TROUBLESHOOTING.md)를 확인하십시오.
 
 자세한 조작은 [USER_GUIDE.md](USER_GUIDE.md)를 참고합니다.
 
