@@ -443,3 +443,6 @@ python 4_Dashboard_PyQt/dashboard_v1_5.py
 처음에는 짧은 클라이밍 영상으로 홀드 맵 프레임 선택 → 홀드 지정 → 클라이머 추적 → 자세/메시 추정 → 접촉 추정까지 실행합니다. DINOv3의 첫 다운로드가 발생할 수 있습니다. 문제가 발생하면 [TROUBLESHOOTING.md](TROUBLESHOOTING.md)를 확인하십시오.
 
 자세한 조작은 [USER_GUIDE.md](USER_GUIDE.md)를 참고합니다.
+
+> 본 설치 절차는 Ubuntu 24.04 LTS 및 NVIDIA GeForce RTX 3060 12 GB 환경에서 새 Conda 환경을 생성하여 재설치하였으며, 실제 클라이밍 영상을 대상으로 전체 파이프라인의 정상 동작을 확인하였습니다.
+알려진 환경 검증 경고 및 예외 사항은 12.1절을 참고하십시오.  다른 운영체제 및 GPU 환경에서의 동작은 검증하지 않았습니다.
