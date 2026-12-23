@@ -5,6 +5,7 @@
 
 ```bash
 conda activate compose
+export SAM3D_FOV_PATH="$PWD/sam-3d-body-main/checkpoints/moge-2-vitl-normal/model.pt"
 python 4_Dashboard_PyQt/dashboard_v1_5.py
 ```
 
