@@ -443,5 +443,3 @@ python 4_Dashboard_PyQt/dashboard_v1_5.py
 처음에는 짧은 클라이밍 영상으로 홀드 맵 프레임 선택 → 홀드 지정 → 클라이머 추적 → 자세/메시 추정 → 접촉 추정까지 실행합니다. DINOv3의 첫 다운로드가 발생할 수 있습니다. 문제가 발생하면 [TROUBLESHOOTING.md](TROUBLESHOOTING.md)를 확인하십시오.
 
 자세한 조작은 [USER_GUIDE.md](USER_GUIDE.md)를 참고합니다.
-
-> 설치 절차는 개발 환경을 기준으로 하며, 새 Conda 환경에서의 전체 재설치 및 추론 검증은 아직 완료되지 않았습니다.
